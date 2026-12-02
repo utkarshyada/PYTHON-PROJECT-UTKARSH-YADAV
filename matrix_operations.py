@@ -64,3 +64,47 @@ def display_matrix(matrix, title="Result Matrix"):
         formatted_row = "  ".join(f"{str(val):>6}" for val in row)
         print(f"| {formatted_row} |")
     print("-" * len(header))
+
+
+
+
+def add_matrices(matrix_a, matrix_b):
+    """Add two matrices of identical dimensions."""
+    shape_a = get_shape(matrix_a)
+    shape_b = get_shape(matrix_b)
+
+    if shape_a != shape_b:
+        print(f"\nError: Cannot add matrices of shapes {shape_a} and {shape_b}.")
+        print("Both matrices must have the exact same dimensions.")
+        return None
+
+    rows, cols = shape_a
+    result = []
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            row.append(matrix_a[i][j] + matrix_b[i][j])
+        result.append(row)
+
+    return result
+
+
+def subtract_matrices(matrix_a, matrix_b):
+    """Subtract matrix_b from matrix_a."""
+    shape_a = get_shape(matrix_a)
+    shape_b = get_shape(matrix_b)
+
+    if shape_a != shape_b:
+        print(f"\nError: Cannot subtract matrices of shapes {shape_a} and {shape_b}.")
+        print("Both matrices must have the exact same dimensions.")
+        return None
+
+    rows, cols = shape_a
+    result = []
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            row.append(matrix_a[i][j] - matrix_b[i][j])
+        result.append(row)
+
+    return result
